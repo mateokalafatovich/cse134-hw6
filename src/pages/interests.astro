@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../css/component.css';
+---
+<BaseLayout
+    title="Interests"
+    description="Mateo Kalafatovich's interests outside of software: teaching as a UCSD Instructional Assistant and parish catechist, and soccer."
+>
+    <h1>Interests</h1>
+    <p>
+        Outside of writing code, I do two things <strong>teaching</strong>
+        and <strong>soccer</strong>. I am constantly thinking about how technology can be used
+        to help bring about understanding in education, as well as make sports, in my case soccer,
+        more fun.
+    </p>
+    <section>
+        <h2>Teaching</h2>
+        <p>
+            I've found that explaining something to someone else is the best test of whether I
+            actually understand it. Teaching has become a big part of my life, both at UCSD and
+            in my community.
+            </p>
+        <article>
+            <h3>Instructional Assistant at UC San Diego</h3>
+            <p>
+                Since <time datetime="2026-09">September 2026</time>, I've been an Instructional
+                Assistant for <i>CSE 105: Theory of Computability</i>. The course covers finite
+                automata, context-free grammars, Turing machines, and decidability. For many
+                students, it's their first time writing formal proofs.
+            </p>
+            <p>
+                I hold weekly office hours and lead problem-solving sessions, helping students
+                work through proof techniques for NP-completeness and reduction-based arguments.
+                My favorite part is when I catch a student making the same mistake I used to make
+                and prevent them from falling into the trap.
+            </p>
+        </article>
+        <article>
+            <h3>Catechist at My Parish</h3>
+            <p>
+                I also serve as a catechist at my local Catholic parish on Tuesdays, where I teach faith
+                formation classes to 6th graders. Volunteering there keeps me connected to my community and gives
+                me a very different kind of teaching experience than a computer science classroom. I also help 
+                out on Sundays leading table discussions in the OCIA program.
+            </p>
+        </article>
+    </section>
+    <section>
+        <h2>Soccer</h2>
+        <p>
+            I've been a soccer player/fan since the age of 4. I continue to play recreationally. Mostly
+            though, I follow the Premier League closely, which is how I ended up running a Fantasy Premier League
+            group with my friends.
+        </p>
+        <p>
+            That league even turned into a software project. I built
+            <a href="latest.html">Starboys FPL</a> so we could track the whole season and finally
+            settle who the best manager is.
+        </p>
+        <iframe
+            src="assets/starboysfpl.mp4"
+            title="Soccer video"
+            width="560"
+            height="315"
+            loading="lazy"
+            allow="encrypted-media; picture-in-picture"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen></iframe>
+    </section>
+    <section id="fun-facts" aria-labelledby="fun-facts-heading">
+        <h2 id="fun-facts-heading">Fun Facts</h2>
+        <p>Take a break with a random fact. Use the Show Source button to see where it came from.</p>
+        <fun-fact id="fun-fact">
+            Fun fact: this section requires JavaScript.
+        </fun-fact>
+        <button type="button" id="reveal-toggle" aria-controls="fun-fact">Show Source</button>
+    </section>
+    <script is:inline src="/js/component.js"></script>
+</BaseLayout>
