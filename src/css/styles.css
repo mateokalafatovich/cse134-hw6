@@ -26,6 +26,11 @@
     --space: 1rem; /* base spacing unit */
 }
 
+/* Reserve scrollbar space on every page so short pages don't shift sideways */
+html {
+    scrollbar-gutter: stable;
+}
+
 :root[data-theme="dark"] {
     color-scheme: dark;
     --color-bg: #10162b;
@@ -56,6 +61,11 @@ body {
 img {
   max-width: 100%;
   height: auto;
+}
+
+/* Keep embeds (e.g. the video on Interests) inside the column on narrow screens */
+iframe {
+  max-width: 100%;
 }
 
 p,
@@ -129,7 +139,9 @@ header nav > a.hover {
 
 /* Main content */
 main {
-    max-width: var(--max-width);
+    box-sizing: border-box;
+    width: 100%;
+    max-width: calc(var(--max-width) + 2 * var(--space-page));
     margin: 0 auto;
     padding: calc(var(--space) * 2) var(--space-page);
 }
@@ -139,6 +151,12 @@ article {
     border: 2px solid black;
     padding: 1rem;
     background-color: var(--color-article);
+}
+
+/* Projects index: a semantic list of article cards, without bullets or indent */
+.project-list {
+    list-style: none;
+    padding: 0;
 }
 
 fieldset {
