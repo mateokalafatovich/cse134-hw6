@@ -1,12 +1,18 @@
+---
+const links = [
+    { href: 'mailto:makalafatovich@gmail.com', label: 'Email' },
+    { href: 'https://github.com/mateokalafatovich', label: 'Github' },
+    { href: 'https://www.linkedin.com/in/mateo-adrian-kalafatovich/', label: 'LinkedIn' },
+    { href: 'https://instagram.com/mateo.kalaf/', label: 'Instagram' }
+]
+---
+
 <footer>
     <nav aria-label="Social links">
         <ul>
-            <li>
-                <button type="button" aria-label="Copy email address">Email</button>
-            </li>
-            <li><a href="https://github.com/mateokalafatovich">GitHub</a></li>
-            <li><a href="https://www.linkedin.com/in/mateo-adrian-kalafatovich/">LinkedIn</a></li>
-            <li><a href="https://www.instagram.com/mateo.kalaf/">Instagram</a></li>
+            {links.map(({ href, label }) => (
+                <li><a href={href}>{label}</a></li>
+            ))}
         </ul>
     </nav>
     <p><small>&copy; 2026 Mateo Kalafatovich</small></p>

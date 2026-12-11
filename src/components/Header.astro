@@ -1,0 +1,17 @@
+---
+const links = [
+    { href: '/interests/', label: 'Interests' },
+    { href: '/latest/', label: 'Latest' },
+    { href: '/contact/', label: 'Contact' },
+]
+const current = Astro.url.pathname;
+---
+<header>
+    <a href="/"><img src="/assets/trident-emblem-emoji.jpg" alt="Home" width="32" height="32"></a>
+    <nav aria-label="Main Navigation">
+        {links.map(({ href, label }) => (
+            <a href={href} aria-current={current === href ? 'page' : undefined}>{label}</a>
+        ))}
+        <button type="button" id="theme-toggle" hidden>Switch to dark theme</button>
+    </nav>
+</header>
