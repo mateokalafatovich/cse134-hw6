@@ -1,0 +1,34 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { id: project.id },  
+    props: { project },   
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const { title, summary, date, tech, repo } = project.data;
+---
+<BaseLayout title={title} description={summary}>
+  <p><a href="/projects/">← All projects</a></p>
+
+  <article>
+    <h1>{title}</h1>
+    <p>
+      <time datetime={date.toISOString()}>
+        {date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', timeZone: 'UTC' })}
+      </time>
+    </p>
+    <ul aria-label="Technologies">
+      {tech.map((t) => <li>{t}</li>)}
+    </ul>
+    {repo && <p><a href={repo}>View the source on GitHub</a></p>}
+
+    <Content />
+  </article>
+</BaseLayout>

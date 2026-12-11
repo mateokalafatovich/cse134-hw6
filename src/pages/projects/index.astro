@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const projects = (await getCollection('projects'))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());   // newest first
+---
+<BaseLayout title="Projects" description="Software projects by Mateo Kalafatovich.">
+  <h1>Projects</h1>
+  <p>Things I've built (or am building), with the newest ones showing up first. Each one links to a write-up of how it works.</p>
+
+  <ul class="project-list">
+    {projects.map((p) => (
+      <article>
+        <h2><a href={`/projects/${p.id}/`}>{p.data.title}</a></h2>
+        <p>{p.data.summary}</p>
+        <p><small>{p.data.tech.join(' · ')}</small></p>
+      </article>
+    ))}
+  </ul>
+</BaseLayout>

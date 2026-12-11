@@ -156,36 +156,6 @@ h3 + p {
     margin-bottom: 0.75em;
 }
 
-.project-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-page);
-}
-
-/*
-Child combinator.
-Targets the "Projects" heading inside the grid. It makes it so the heading
-sits above the grid cells.
-*/
-.project-grid > h2 {
-    grid-column: 1 / -1;
-    margin-bottom: 0;
-}
-
-.project-card {
-    display: block;
-}
-
-/*
-Child combinator.
-Targets the articles inside each project card. It makes each project card
-have an equal height.
-*/
-project-card > article {
-    height: 100%;
-    margin-bottom: 0;
-}
-
 /* Footer */
 footer {
     padding: calc(var(--space) * 2) var(--space-page);
@@ -274,9 +244,6 @@ fun-fact {
 
 /* Media query */
 @media (max-width: 700px) {
-    .project-grid {
-        grid-template-columns: 1fr;
-    }
 
     h1 {
         font-size: 2rem;
