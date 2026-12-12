@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import '../css/component.css';
 ---
 <BaseLayout
     title="Interests"
@@ -66,13 +65,4 @@ import '../css/component.css';
             referrerpolicy="strict-origin-when-cross-origin"
             allowfullscreen></iframe>
     </section>
-    <section id="fun-facts" aria-labelledby="fun-facts-heading">
-        <h2 id="fun-facts-heading">Fun Facts</h2>
-        <p>Take a break with a random fact. Use the Show Source button to see where it came from.</p>
-        <fun-fact id="fun-fact">
-            Fun fact: this section requires JavaScript.
-        </fun-fact>
-        <button type="button" id="reveal-toggle" aria-controls="fun-fact">Show Source</button>
-    </section>
-    <script is:inline src="/js/component.js"></script>
 </BaseLayout>

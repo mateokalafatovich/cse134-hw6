@@ -1,0 +1,74 @@
+/*
+<repo-activity> Web Component.
+Colors come from --repo-activity-* custom properties, which styles.css maps to
+the site's theme variables. The fallbacks keep it readable if they are missing.
+*/
+
+/* The card: mirrors the site's article cards */
+repo-activity {
+    display: block;
+    margin-bottom: var(--space, 1rem);
+    padding: var(--space, 1rem);
+    border: 2px solid var(--repo-activity-border, #000000);
+    color: var(--repo-activity-text, #01016b);
+    background-color: var(--repo-activity-bg, #ffffff);
+}
+
+/* Commit list: one commit per line, message then date */
+repo-activity .commits {
+    margin: 0 0 var(--space, 1rem);
+    padding-left: 1.5rem;
+}
+
+repo-activity .commits li {
+    margin-bottom: 0.5em;
+}
+
+repo-activity time {
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+/* Dim the old list while a new request is loading */
+repo-activity .commits[aria-busy="true"] {
+    opacity: 0.6;
+}
+
+repo-activity a {
+    color: var(--repo-activity-text, #01016b);
+}
+
+repo-activity a:hover {
+    text-decoration-thickness: 0.15em;
+}
+
+/* Status message: smaller, like the site's secondary text */
+repo-activity .status {
+    font-size: 0.9rem;
+    margin: 0 0 var(--space, 1rem);
+}
+
+/* Refresh button: mirrors the site's other buttons */
+repo-activity button {
+    font: inherit;
+    padding: 0.25em 0.75em;
+    margin-bottom: var(--space, 1rem);
+    border-radius: 0.375rem;
+    border: 1px solid var(--repo-activity-border, #000000);
+    color: var(--repo-activity-button-text, #ffffff);
+    background-color: var(--repo-activity-button-bg, #01016b);
+    cursor: pointer;
+}
+
+/* While a request is pending, the button ignores clicks but keeps focus */
+repo-activity button[aria-disabled="true"] {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+/* Focus indicator: same size and offset as the rest of the site */
+repo-activity a:focus,
+repo-activity button:focus {
+    outline: 3px solid var(--repo-activity-focus, #01016b);
+    outline-offset: 2px;
+}
