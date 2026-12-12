@@ -1,18 +1,24 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../css/repo-activity.css';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
   return projects.map((project) => ({
-    params: { id: project.id },     
-    props: { project },   
+    params: { id: project.id },
+    props: { project },
   }));
 }
 
 const { project } = Astro.props;
 const { Content } = await render(project);
 const { title, summary, date, tech, repo } = project.data;
+
+// Build time: turn "https://github.com/owner/name" into "owner/name" for the component
+const repoPath = repo
+  ? new URL(repo).pathname.replace(/^\/|\/$|\.git$/g, '')
+  : null;
 ---
 <BaseLayout title={title} description={summary}>
   <p><a href="/projects/">← All projects</a></p>
@@ -25,6 +31,30 @@ const { title, summary, date, tech, repo } = project.data;
     </ul>
     <Content />
     {repo && <p><a href={repo}>View the source on GitHub</a></p>}
-
   </article>
+
+  {repoPath && (
+    <section class="recent-activity" aria-labelledby="activity-heading">
+      <h2 id="activity-heading">Recent activity</h2>
+      <p>
+        The latest commits to this project on GitHub, loaded live, so you can see
+        what has changed recently and follow any commit to its details.
+      </p>
+
+      <p class="activity-control">
+        <label for="commit-count" hidden>Commits to show</label>
+        <select id="commit-count" hidden>
+          <option value="3">3</option>
+          <option value="5">5</option>
+          <option value="10">10</option>
+        </select>
+      </p>
+
+      <repo-activity repo={repoPath} count="3">
+        <p><a href={`${repo}/commits`}>See recent commits on GitHub</a></p>
+      </repo-activity>
+
+      <script is:inline src="/js/repo-activity.js"></script>
+    </section>
+  )}
 </BaseLayout>

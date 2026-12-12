@@ -234,29 +234,34 @@ button[id="theme-toggle"] {
 }
 
 /*
-Fun fact Web Component.
+Recent activity Web Component (<repo-activity>).
+Maps the component's custom properties to the site theme, so it follows
+light and dark mode automatically.
 */
-fun-fact {
-    --fun-fact-bg: var(--color-article);
-    --fun-fact-text: var(--color-text);
-    --fun-fact-border: var(--color-border);
-    --fun-fact-button-bg: var(--color-button-bg);
-    --fun-fact-button-text: var(--color-button-text);
-    --fun-fact-focus: var(--color-focus);
+repo-activity {
+    --repo-activity-bg: var(--color-article);
+    --repo-activity-text: var(--color-text);
+    --repo-activity-border: var(--color-border);
+    --repo-activity-button-bg: var(--color-button-bg);
+    --repo-activity-button-text: var(--color-button-text);
+    --repo-activity-focus: var(--color-focus);
 }
 
-/* Page control for the component */
-#reveal-toggle {
+/* Page control for the component: how many commits to show */
+.activity-control label {
+    margin-right: 0.5em;
+}
+
+#commit-count {
     font: inherit;
-    padding: 0.25em 0.75em;
+    padding: 0.25em 0.5em;
     border-radius: 0.375rem;
-    border: 1px solid var(--color-border);
-    color: var(--color-button-text);
-    background-color: var(--color-button-bg);
-    cursor: pointer;
+    border: 1px solid var(--color-input-border);
+    color: var(--color-text);
+    background-color: var(--color-input-bg);
 }
 
-#reveal-toggle:focus {
+#commit-count:focus {
     outline-color: var(--color-focus);
 }
 
