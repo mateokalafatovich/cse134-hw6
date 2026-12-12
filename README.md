@@ -2,7 +2,7 @@
 
 ## Build and preview
 
-- Node: 22.23.5
+- Node version: 22.23.5
 - Install: `npm ci`
 - Build: `npm run build`
 - Preview: `npm run preview` (http://localhost:4321)
